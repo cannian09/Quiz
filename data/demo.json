@@ -1,6 +1,0 @@
-﻿[
-  {"id":1,"type":"multiple_choice","difficulty":"易","question":"下列哪一個是臺灣的首都？","answer":1,"options":[{"id":1,"text":"臺北"},{"id":2,"text":"高雄"},{"id":3,"text":"臺中"}]},
-  {"id":2,"type":"multiple_choice","difficulty":"中","question":"三角形的內角和是多少度？","answer":2,"options":[{"id":1,"text":"90 度"},{"id":2,"text":"180 度"},{"id":3,"text":"360 度"}]},
-  {"id":3,"type":"true_false","difficulty":"易","question":"地球是太陽系中的行星。","answer":"O"},
-  {"id":4,"type":"true_false","difficulty":"中","question":"質數可以被三個不同的正整數整除。","answer":"X"}
-]
