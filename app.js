@@ -1,0 +1,149 @@
+﻿"use strict";
+const $ = id => document.getElementById(id);
+let banks = [], session = [], index = 0, correct = 0, mistakes = [], answered = false;
+const typeName = t => t === "multiple_choice" ? "選擇題" : "是非題";
+const levelName = n => n === 0 ? "簡單" : "中度";
+function normalize(raw, filename) {
+  if (!Array.isArray(raw)) throw Error("JSON 根節點必須是陣列");
+  const match = filename.match(/(?:MCQ|TF)([01])\.json$/i);
+  return raw.map((q, i) => {
+    if (!q || typeof q.question !== "string" || !["multiple_choice","true_false"].includes(q.type)) throw Error("第 " + (i+1) + " 題格式錯誤");
+    const level = match ? Number(match[1]) : (q.difficulty === "易" || q.difficulty === "簡單" || q.difficulty === 0 ? 0 : q.difficulty === "中" || q.difficulty === "中度" || q.difficulty === 1 ? 1 : -1);
+    if (level < 0) throw Error("第 " + (i+1) + " 題難度無法辨識");
+    const options = q.type === "true_false" ? [{id:"O",text:"是"},{id:"X",text:"否"}] : q.options;
+    if (!Array.isArray(options) || options.length < 2 || options.some(o => !o || typeof o.text !== "string") || !options.some(o => String(o.id) === String(q.answer))) throw Error("第 " + (i+1) + " 題選項或答案錯誤");
+    return {question:q.question, type:q.type, level, options, answer:String(q.answer)};
+  });
+}
+$("files").addEventListener("change", async e => {
+  const messages = [];
+  for (const file of e.target.files) {
+    try {
+      const questions = normalize(JSON.parse((await file.text()).replace(/^\uFEFF/,"")), file.name);
+      banks = banks.filter(b => b.name !== file.name);
+      banks.push({name:file.name,questions});
+    } catch (err) { messages.push(file.name + "：" + err.message); }
+  }
+  $("notice").textContent = messages.join("；");
+  e.target.value = "";
+  renderBanks();
+});
+function renderBanks() {
+  $("filesList").replaceChildren();
+  banks.forEach(b => {
+    const el = document.createElement("button");
+    el.className = "chip ghost";
+    el.textContent = b.name + " · " + b.questions.length + " 題 ×";
+    el.title = "移除此題庫";
+    el.onclick = () => { banks = banks.filter(x => x !== b); renderBanks(); };
+    $("filesList").append(el);
+  });
+  updateCount();
+}
+function filtered() {
+  return banks.flatMap(b => b.questions).filter(q => ($("type").value === "all" || q.type === $("type").value) && ($("level").value === "all" || q.level === Number($("level").value)));
+}
+function updateCount() {
+  const n = filtered().length;
+  $("available").textContent = banks.length ? "符合條件 " + n + " 題" : "尚未匯入題目";
+  $("start").disabled = !n;
+}
+["type","level","count"].forEach(id => $(id).onchange = updateCount);
+function screen(id) {
+  ["setup","quiz","result"].forEach(s => $(s).hidden = s !== id);
+  window.scrollTo(0,0);
+}
+function shuffle(a) {
+  for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function begin(items) {
+  session = items.slice(); index=0; correct=0; mistakes=[]; screen("quiz"); showQuestion();
+}
+$("start").onclick = () => {
+  let items = filtered();
+  if ($("shuffle").checked) shuffle(items);
+  if ($("count").value !== "all") items=items.slice(0,Number($("count").value));
+  if (items.length) begin(items);
+};
+function showQuestion() {
+  answered=false;
+  const q=session[index];
+  $("progressText").textContent = "第 " + (index+1) + " / " + session.length + " 題";
+  $("bar").style.width = (index/session.length*100) + "%";
+  $("tags").replaceChildren();
+  [typeName(q.type),levelName(q.level)].forEach(t => {const el=document.createElement("span");el.className="tag";el.textContent=t;$("tags").append(el);});
+  $("question").textContent=q.question;
+  $("answers").replaceChildren();
+  $("feedback").textContent="";
+  $("score").textContent="答對 " + correct + " 題";
+  $("next").disabled=true;
+  $("next").textContent=index===session.length-1 ? "查看結果 →" : "下一題 →";
+  q.options.forEach((o,i) => {
+    const b=document.createElement("button"); b.className="answer";
+    b.textContent=(q.type==="multiple_choice" ? String.fromCharCode(65+i) + ". " : "") + o.text;
+    b.onclick=()=>answer(q,o,b);
+    $("answers").append(b);
+  });
+}
+function answer(q,o,button) {
+  if (answered) return;
+  answered=true;
+  const good=String(o.id)===q.answer;
+  if (good) correct++; else mistakes.push(q);
+  [...$("answers").children].forEach((b,i) => {
+    b.disabled=true;
+    if (String(q.options[i].id)===q.answer) b.classList.add("correct");
+  });
+  if (!good) button.classList.add("wrong");
+  $("feedback").textContent=good ? "答對了！" : "答錯了。正確答案是 " + q.options.find(x=>String(x.id)===q.answer).text;
+  $("score").textContent="答對 " + correct + " 題";
+  $("next").disabled=false;
+  $("bar").style.width=((index+1)/session.length*100)+"%";
+}
+$("next").onclick=()=>{
+  if (!answered) return;
+  if (++index < session.length) showQuestion(); else finish();
+};
+function finish() {
+  screen("result");
+  $("resultScore").textContent=Math.round(correct/session.length*100)+"%";
+  $("summary").textContent="共 " + session.length + " 題，答對 " + correct + " 題，答錯 " + mistakes.length + " 題。";
+  $("retry").disabled=!mistakes.length;
+  $("review").replaceChildren();
+  if (!mistakes.length) $("review").textContent="沒有錯題。";
+  mistakes.forEach((q,i)=>{
+    const el=document.createElement("div");el.className="reviewitem";
+    el.textContent=(i+1)+". "+q.question+"\n正確答案："+q.options.find(o=>String(o.id)===q.answer).text;
+    $("review").append(el);
+  });
+}
+$("retry").onclick=()=>{if(mistakes.length) begin(mistakes.slice());};
+$("home").onclick=()=>screen("setup");
+$("quit").onclick=()=>{if(confirm("確定結束目前練習？")) screen("setup");};
+
+async function loadSiteBanks() {
+  const status = $("loadStatus");
+  try {
+    const manifest = await fetch("./banks.json", {cache:"no-cache"});
+    if (!manifest.ok) throw Error("無法讀取題庫清單");
+    const paths = JSON.parse((await manifest.text()).replace(/^\uFEFF/,""));
+    if (!Array.isArray(paths) || paths.some(p=>typeof p !== "string" || !/^data\/[\w.-]+\.json$/i.test(p))) throw Error("題庫清單格式錯誤");
+    const errors = [];
+    for (const path of paths) {
+      try {
+        const response = await fetch("./"+path);
+        if (!response.ok) throw Error("HTTP "+response.status);
+        const name = path.split("/").pop();
+        const questions = normalize(JSON.parse((await response.text()).replace(/^\uFEFF/,"")),name);
+        banks = banks.filter(b=>b.name!==name);
+        banks.push({name,questions});
+      } catch (err) { errors.push(path+"："+err.message); }
+    }
+    status.textContent = errors.length ? "部分題庫載入失敗："+errors.join("；") : "網站題庫已載入。";
+    renderBanks();
+  } catch (err) {
+    status.textContent = "網站題庫載入失敗。請透過網站開啟，或使用本機 JSON 匯入。";
+  }
+}
+loadSiteBanks();

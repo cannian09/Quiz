@@ -1,0 +1,352 @@
+[
+    {
+        "id": 1,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍之裝彈程序為射手打開機匣蓋，副射手協助裝子彈。",
+        "answer": "X"
+    },
+    {
+        "id": 2,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍10公尺歸麥射擎是在求取500公尺射擊之戰鬥表尺，以利實施實距離射擎。",
+        "answer": "O"
+    },
+    {
+        "id": 3,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍穿甲弹弹頭有綠色標示。",
+        "answer": "O"
+    },
+    {
+        "id": 4,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍更換槍管迅速約8秒。",
+        "answer": "O"
+    },
+    {
+        "id": 5,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍槍管有膛線部分是7公分，膛線是6條右旋。",
+        "answer": "X"
+    },
+    {
+        "id": 6,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍槍機在後不可分解槍托部，槍機在前可分解槍管。",
+        "answer": "X"
+    },
+    {
+        "id": 7,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍瓦斯筒及2腳架部分，除射擊後保養外，平時不做分解保養。",
+        "answer": "O"
+    },
+    {
+        "id": 8,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍故障原因可區分3大類。",
+        "answer": "O"
+    },
+    {
+        "id": 9,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍壓彈鈑的功用是固定子彈於拖彈盤上。",
+        "answer": "O"
+    },
+    {
+        "id": 10,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍縮小距離歸零採10公尺歸零。",
+        "answer": "O"
+    },
+    {
+        "id": 11,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍表尺方向調整1/4轉在10公尺靶紙的移動量為0.5公分。",
+        "answer": "O"
+    },
+    {
+        "id": 12,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍孔高低調整半轉在10公尺靶紙的移動童為0.5公分。",
+        "answer": "O"
+    },
+    {
+        "id": 13,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍準星高低每轉1/4轉在十公尺靶紙的移動量為1公分。",
+        "answer": "X"
+    },
+    {
+        "id": 14,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍10公尺基本射擊·射擊4·5·6·7·8目標。",
+        "answer": "O"
+    },
+    {
+        "id": 15,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍射擊姿勢有2腳架臥姿，三角架臥姿、坐姿、跪姿、衝鋒射擊姿勢，對空射擊姿勢。",
+        "answer": "O"
+    },
+    {
+        "id": 16,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "保養時，各部機件應確實保養，準星覘孔擦亮上油，避免影響射擊。",
+        "answer": "X"
+    },
+    {
+        "id": 17,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "使用狀況欄位，比造班用機槍須填寫射擊發數。",
+        "answer": "X"
+    },
+    {
+        "id": 18,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "保15-002表須寫錯誤可用修正液修正。",
+        "answer": "O"
+    },
+    {
+        "id": 19,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "保修申請表，為(保15-002表)。",
+        "answer": "X"
+    },
+    {
+        "id": 20,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "CLP三合一用油有清潔、潤滑、保養三項功用。",
+        "answer": "O"
+    },
+    {
+        "id": 21,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "射擊完畢應於24小時內完成，使用槍膛液浸泡24小時以上。",
+        "answer": "X"
+    },
+    {
+        "id": 22,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "通拭槍管應力求確實保養，故由藥室往槍口方向通拭，反覆通拭。",
+        "answer": "X"
+    },
+    {
+        "id": 23,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "為確實保養槍管，故可使用汽油及煤油等高級油料來通拭槍管。",
+        "answer": "X"
+    },
+    {
+        "id": 24,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "CLP三合一用油不可塗於握把上。",
+        "answer": "O"
+    },
+    {
+        "id": 25,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "當機槍發射子彈時，槍內各部機件會尋一定之程序運動，以完成其自動功能，謂之機械性能",
+        "answer": "O"
+    },
+    {
+        "id": 26,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍膛線和國造65K2步槍皆為六條右旋，口徑5.56公厘。",
+        "answer": "O"
+    },
+    {
+        "id": 27,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍配有2支預備槍管。",
+        "answer": "X"
+    },
+    {
+        "id": 28,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍護鈑功用為保護操作者手部，內部容納清潔工具。",
+        "answer": "O"
+    },
+    {
+        "id": 29,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍刮刀僅可清潔互斯系統各部機件。",
+        "answer": "X"
+    },
+    {
+        "id": 30,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍油壺可隨槍攜行，放置於護鈑內。",
+        "answer": "X"
+    },
+    {
+        "id": 31,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "在使用比造班用機槍前，須實施驗槍。",
+        "answer": "O"
+    },
+    {
+        "id": 32,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍槍機在後，不可分解槍托部。",
+        "answer": "O"
+    },
+    {
+        "id": 33,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍分解瓦斯系統前，瓦斯調節器的位置應於『N』的位置。",
+        "answer": "X"
+    },
+    {
+        "id": 34,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍零附件中，有助退器、刮刀、通條、扳手。",
+        "answer": "X"
+    },
+    {
+        "id": 35,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍三腳架，可供國造T74排用機槍使用。",
+        "answer": "O"
+    },
+    {
+        "id": 36,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "檢查是一切保養的基礎,是建立在對機槍機械性能瞭解和彈藥的認識上。",
+        "answer": "O"
+    },
+    {
+        "id": 37,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "沙泥、銹蝕都是以影響機槍的性能與精度,油汙並不會。",
+        "answer": "X"
+    },
+    {
+        "id": 38,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "槍膛液能擦拭槍膛積碳、銹蝕,且有防銹功能。",
+        "answer": "X"
+    },
+    {
+        "id": 39,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "通槍布寬為1.2公分,長為2.5公分。",
+        "answer": "O"
+    },
+    {
+        "id": 40,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "通拭槍管膛線時,應儘使用槍膛刷刷拭,以達到清潔為止。",
+        "answer": "X"
+    },
+    {
+        "id": 41,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "武器平時不使用,應儘不分解保養,以維護武器壽命。",
+        "answer": "X"
+    },
+    {
+        "id": 42,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "通條通拭槍管不可拉送過快。",
+        "answer": "O"
+    },
+    {
+        "id": 43,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "非制式保養工具,儘量避免使用。",
+        "answer": "X"
+    },
+    {
+        "id": 44,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "不得用力擦拭珐瑯或用砂紙等粗糙材料，擦拭銹蝕部分。",
+        "answer": "O"
+    },
+    {
+        "id": 45,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍三角架亦可供T七四排用機槍使用。",
+        "answer": "O"
+    },
+    {
+        "id": 46,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "T七四排用機槍三腳架亦可供比造班用機槍使用。",
+        "answer": "O"
+    },
+    {
+        "id": 47,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "T65K2步槍子彈緊急時能給比造班用機槍使用。",
+        "answer": "O"
+    },
+    {
+        "id": 48,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍曳光彈彈頭有綠色標示。",
+        "answer": "X"
+    },
+    {
+        "id": 49,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍有效射程可達1100公尺。",
+        "answer": "X"
+    },
+    {
+        "id": 50,
+        "type": "true_false",
+        "difficulty": "中",
+        "question": "比造班用機槍衝鋒射擊有腰射、腋射、肩射。",
+        "answer": "O"
+    }
+]
