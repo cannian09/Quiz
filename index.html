@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -12,10 +12,7 @@
 <section id="setup">
 <div class="intro"><span class="eyebrow">PRACTICE STUDIO</span><h1>開始一場練習</h1><p>選擇題型與難度，在瀏覽器中作答。</p></div>
 <div class="panel">
-<h2>01　題庫</h2><p id="loadStatus" role="status">正在載入網站題庫…</p>
-<details><summary>匯入本機 JSON</summary><label class="upload" for="files"><b>選擇 JSON 檔案</b><span>可一次選取多個檔案，資料只在本機處理</span></label>
-<input id="files" type="file" accept=".json,application/json" multiple>
-</details><div id="filesList"></div><p id="notice" role="status"></p>
+<h2>01　題庫</h2><button id="openLearn" class="ghost">開啟學習分類</button><p id="loadStatus" role="status">正在載入網站題庫…</p>
 </div>
 <div class="panel">
 <h2>02　設定測驗</h2>
@@ -24,6 +21,14 @@
 <label>題數<select id="count"><option value="all">全部題目</option><option>10</option><option>20</option><option>30</option><option>50</option></select></label></div>
 <label class="check"><input type="checkbox" id="shuffle" checked> 隨機出題</label>
 <div class="bottom"><span id="available">尚未匯入題目</span><button id="start" disabled>開始測驗 →</button></div>
+</div>
+</section>
+<section id="learn" hidden>
+<div class="panel">
+<div class="quiztop"><h2>學習題庫</h2><button class="ghost" id="learnHome">返回設定</button></div>
+<div class="grid" id="learnCategories"></div>
+<p id="learnStatus" role="status"></p>
+<div id="learnQuestions"></div>
 </div>
 </section>
 <section id="quiz" hidden>

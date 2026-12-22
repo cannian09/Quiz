@@ -1,0 +1,1052 @@
+[
+    {
+        "id": 1,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍射擊如經緊急故障排除無效時,接下來需採取的故障排除方法為何?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "開拉裝瞄射"
+            },
+            {
+                "id": 2,
+                "text": "開拉推瞄射"
+            },
+            {
+                "id": 3,
+                "text": "拍拉裝瞄射。"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "射擊如發生斷殼情形時,代表",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "槍管麻腔"
+            },
+            {
+                "id": 2,
+                "text": "藥室麻腔"
+            },
+            {
+                "id": 3,
+                "text": "退殺肉力量太大。"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍瓦斯調節器調至N處每分鐘可射擊",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "500至600發"
+            },
+            {
+                "id": 2,
+                "text": "750至800發"
+            },
+            {
+                "id": 3,
+                "text": "700至850發。"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍槍機無法固定在後的原因為何",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "擊發鐵或阻鐵槽磨損"
+            },
+            {
+                "id": 2,
+                "text": "藥室不潔"
+            },
+            {
+                "id": 3,
+                "text": "退殼勾簧力不足。"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍造成雙進彈的原因下列何者為是",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "退殺勾或簧斷裂"
+            },
+            {
+                "id": 2,
+                "text": "瓦斯简積炭過多"
+            },
+            {
+                "id": 3,
+                "text": "撞針磨損過多。"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍不閉鎖原因下列何者為非",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "藥室不潔"
+            },
+            {
+                "id": 2,
+                "text": "子彈變形"
+            },
+            {
+                "id": 3,
+                "text": "瓦斯简積炭過多。"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍膛線纏度為幾吋?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "7吋"
+            },
+            {
+                "id": 2,
+                "text": "12吋"
+            },
+            {
+                "id": 3,
+                "text": "8吋"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍最大射程為幾公尺?",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "1000公尺"
+            },
+            {
+                "id": 2,
+                "text": "3600公尺"
+            },
+            {
+                "id": 3,
+                "text": "1200公尺。"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍更換機管迅速,約幾秒可完成?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "8秒"
+            },
+            {
+                "id": 2,
+                "text": "10秒"
+            },
+            {
+                "id": 3,
+                "text": "6秒"
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "防銹油防止武器生銹,有效時間為",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "8個月"
+            },
+            {
+                "id": 2,
+                "text": "3年"
+            },
+            {
+                "id": 3,
+                "text": "1至2年。"
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍射速調節有幾種?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "每分鐘700至1000發"
+            },
+            {
+                "id": 2,
+                "text": "每分鐘400至600發"
+            },
+            {
+                "id": 3,
+                "text": "每分鐘800至1200發。"
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "正確的使用機槍即是最佳的保養,例如",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "不強拆硬卸"
+            },
+            {
+                "id": 2,
+                "text": "不碰撞"
+            },
+            {
+                "id": 3,
+                "text": "以上皆是。"
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "凡槍枝曝露於多雨或被海水濺撒之處,可用何種油料加以保護?",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "防凍油"
+            },
+            {
+                "id": 2,
+                "text": "GLR槍用黃油"
+            },
+            {
+                "id": 3,
+                "text": "槍膛液。"
+            }
+        ]
+    },
+    {
+        "id": 14,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍刮刀不可用於清潔何機件?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "瓦斯缸管"
+            },
+            {
+                "id": 2,
+                "text": "瓦斯筒"
+            },
+            {
+                "id": 3,
+                "text": "藥室。"
+            }
+        ]
+    },
+    {
+        "id": 15,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍射擊前何處必須用潤滑油潤滑?",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "瓦斯調節器"
+            },
+            {
+                "id": 2,
+                "text": "複進簧"
+            },
+            {
+                "id": 3,
+                "text": "瓦斯筒。"
+            }
+        ]
+    },
+    {
+        "id": 16,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍平時射擊中遇故障,不發彈,應最少等待秒再行排除?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "5秒"
+            },
+            {
+                "id": 2,
+                "text": "4秒"
+            },
+            {
+                "id": 3,
+                "text": "3秒。"
+            }
+        ]
+    },
+    {
+        "id": 17,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "就檢查或保養所見狀況,填入適當符號,下例何者不是規定的符號?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "『v』"
+            },
+            {
+                "id": 2,
+                "text": "『□』"
+            },
+            {
+                "id": 3,
+                "text": "『△』"
+            }
+        ]
+    },
+    {
+        "id": 18,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "通拭槍管每次不得少於幾秒?",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "3秒"
+            },
+            {
+                "id": 2,
+                "text": "4秒"
+            },
+            {
+                "id": 3,
+                "text": "2秒。"
+            }
+        ]
+    },
+    {
+        "id": 19,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "下列何者不需加以潤滑?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "撥彈機件"
+            },
+            {
+                "id": 2,
+                "text": "拉柄凹槽"
+            },
+            {
+                "id": 3,
+                "text": "瓦斯調節器。"
+            }
+        ]
+    },
+    {
+        "id": 20,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍之三腳架可調整姿勢下列何者不包括在內?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "仰射"
+            },
+            {
+                "id": 2,
+                "text": "臥射"
+            },
+            {
+                "id": 3,
+                "text": "跪射。"
+            }
+        ]
+    },
+    {
+        "id": 21,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍射擊中斷彈殼造成之原因為何?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "退殺勾簧力過大"
+            },
+            {
+                "id": 2,
+                "text": "瓦斯調器未調至定位"
+            },
+            {
+                "id": 3,
+                "text": "藥室麻膛。"
+            }
+        ]
+    },
+    {
+        "id": 22,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍槍管麻膛,須由誰來鑑定?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "2級以上人員鑑定"
+            },
+            {
+                "id": 2,
+                "text": "連長、副連長"
+            },
+            {
+                "id": 3,
+                "text": "班長、排長。"
+            }
+        ]
+    },
+    {
+        "id": 23,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍於保養時,發現之缺失應如何處理?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "填寫保15-004表"
+            },
+            {
+                "id": 2,
+                "text": "向連長反應"
+            },
+            {
+                "id": 3,
+                "text": "寫保15-002表。"
+            }
+        ]
+    },
+    {
+        "id": 24,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍下例何項缺失可立即改善?",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "外觀脫瑯"
+            },
+            {
+                "id": 2,
+                "text": "外觀附著油污"
+            },
+            {
+                "id": 3,
+                "text": "撞針簧失效。"
+            }
+        ]
+    },
+    {
+        "id": 25,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "保養比造班用機槍時,下列何者不是潤滑油料?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "槍腔液"
+            },
+            {
+                "id": 2,
+                "text": "LAW"
+            },
+            {
+                "id": 3,
+                "text": "LAS。"
+            }
+        ]
+    },
+    {
+        "id": 26,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "射擊中,下列何種狀況下加以保養?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "無法命中時"
+            },
+            {
+                "id": 2,
+                "text": "更換槍管時"
+            },
+            {
+                "id": 3,
+                "text": "拋出之彈殼變形時。"
+            }
+        ]
+    },
+    {
+        "id": 27,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "工兵檢查表機槍類一式幾份?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "2份"
+            },
+            {
+                "id": 2,
+                "text": "1份"
+            },
+            {
+                "id": 3,
+                "text": "3份。"
+            }
+        ]
+    },
+    {
+        "id": 28,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍下例何機件平時不可塗油?",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "拉柄"
+            },
+            {
+                "id": 2,
+                "text": "準星"
+            },
+            {
+                "id": 3,
+                "text": "槍機。"
+            }
+        ]
+    },
+    {
+        "id": 29,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍射擊完畢,下例何機件必須優先清潔?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "瓦斯筒"
+            },
+            {
+                "id": 2,
+                "text": "撞針"
+            },
+            {
+                "id": 3,
+                "text": "兩腳架。"
+            }
+        ]
+    },
+    {
+        "id": 30,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "下列何者不是比造班用機槍給彈方式?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "彈匣"
+            },
+            {
+                "id": 2,
+                "text": "彈盒"
+            },
+            {
+                "id": 3,
+                "text": "彈鼓。"
+            }
+        ]
+    },
+    {
+        "id": 31,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "下例何者不是比造班用機槍提把之功能?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "便於攜行"
+            },
+            {
+                "id": 2,
+                "text": "更換槍管"
+            },
+            {
+                "id": 3,
+                "text": "穩固射擊。"
+            }
+        ]
+    },
+    {
+        "id": 32,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "瓦斯調節器可調射速,那個位置是錯誤的?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "『N』"
+            },
+            {
+                "id": 2,
+                "text": "『最大處』"
+            },
+            {
+                "id": 3,
+                "text": "『中速度』。"
+            }
+        ]
+    },
+    {
+        "id": 33,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "射擊前下列那個機件不可塗油?",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "複進簧"
+            },
+            {
+                "id": 2,
+                "text": "瓦斯缸管"
+            },
+            {
+                "id": 3,
+                "text": "撞針。"
+            }
+        ]
+    },
+    {
+        "id": 34,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "下列何者是造成不給彈的原因?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "未蓋妥機匣蓋"
+            },
+            {
+                "id": 2,
+                "text": "撞針斷裂"
+            },
+            {
+                "id": 3,
+                "text": "拋殼挺損壞。"
+            }
+        ]
+    },
+    {
+        "id": 35,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "造成滑機的原因為何?",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "擊發阻鐵折斷"
+            },
+            {
+                "id": 2,
+                "text": "保險鈕遺失"
+            },
+            {
+                "id": 3,
+                "text": "瓦斯缸管積碳。"
+            }
+        ]
+    },
+    {
+        "id": 36,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "下列何者不是良好且適當的保養用油?",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "煤油"
+            },
+            {
+                "id": 2,
+                "text": "CLP"
+            },
+            {
+                "id": 3,
+                "text": "柴油混機油3比1。"
+            }
+        ]
+    },
+    {
+        "id": 37,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍大部分解第一步驟是",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "取下槍管"
+            },
+            {
+                "id": 2,
+                "text": "分解槍拖"
+            },
+            {
+                "id": 3,
+                "text": "打開機匣蓋。"
+            }
+        ]
+    },
+    {
+        "id": 38,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍三腳架可調整出那幾種射擊姿勢",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "立、跪、臥"
+            },
+            {
+                "id": 2,
+                "text": "立、坐、臥"
+            },
+            {
+                "id": 3,
+                "text": "跪、坐、臥。"
+            }
+        ]
+    },
+    {
+        "id": 39,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍十公尺基本射擊的距離量取為",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "從藥室至目標"
+            },
+            {
+                "id": 2,
+                "text": "從槍口至目標"
+            },
+            {
+                "id": 3,
+                "text": "從覘孔至目標。"
+            }
+        ]
+    },
+    {
+        "id": 40,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍曳光彈彈頭為",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "紅"
+            },
+            {
+                "id": 2,
+                "text": "黃"
+            },
+            {
+                "id": 3,
+                "text": "綠色。"
+            }
+        ]
+    },
+    {
+        "id": 41,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍實距離歸零為",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "200"
+            },
+            {
+                "id": 2,
+                "text": "300"
+            },
+            {
+                "id": 3,
+                "text": "500公尺。"
+            }
+        ]
+    },
+    {
+        "id": 42,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍10公尺歸零靶紙每1方格為幾平方公分",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "1"
+            },
+            {
+                "id": 2,
+                "text": "4"
+            },
+            {
+                "id": 3,
+                "text": "9。"
+            }
+        ]
+    },
+    {
+        "id": 43,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍之最大射程為",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "3600"
+            },
+            {
+                "id": 2,
+                "text": "3400"
+            },
+            {
+                "id": 3,
+                "text": "3800。"
+            }
+        ]
+    },
+    {
+        "id": 44,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍表尺射程最大可調至幾公尺",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "800"
+            },
+            {
+                "id": 2,
+                "text": "1000"
+            },
+            {
+                "id": 3,
+                "text": "1200。"
+            }
+        ]
+    },
+    {
+        "id": 45,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍之最大射速每分鐘可達幾發",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "900"
+            },
+            {
+                "id": 2,
+                "text": "1000"
+            },
+            {
+                "id": 3,
+                "text": "1100。"
+            }
+        ]
+    },
+    {
+        "id": 46,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍瓦斯調節器可做",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "2段"
+            },
+            {
+                "id": 2,
+                "text": "3段"
+            },
+            {
+                "id": 3,
+                "text": "4段。"
+            }
+        ]
+    },
+    {
+        "id": 47,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍戰鬥表尺為",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "300"
+            },
+            {
+                "id": 2,
+                "text": "500"
+            },
+            {
+                "id": 3,
+                "text": "600。"
+            }
+        ]
+    },
+    {
+        "id": 48,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍的保養工具應放在",
+        "answer": 2,
+        "options": [
+            {
+                "id": 1,
+                "text": "槍托內"
+            },
+            {
+                "id": 2,
+                "text": "護板內"
+            },
+            {
+                "id": 3,
+                "text": "軍械室內"
+            }
+        ]
+    },
+    {
+        "id": 49,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍瓦斯調節器調至一NL處每分鐘可射擊",
+        "answer": 3,
+        "options": [
+            {
+                "id": 1,
+                "text": "750至850"
+            },
+            {
+                "id": 2,
+                "text": "750至800"
+            },
+            {
+                "id": 3,
+                "text": "700至850。"
+            }
+        ]
+    },
+    {
+        "id": 50,
+        "type": "multiple_choice",
+        "difficulty": "易",
+        "question": "比造班用機槍彈道低伸危險界大600公尺彈道約",
+        "answer": 1,
+        "options": [
+            {
+                "id": 1,
+                "text": "1"
+            },
+            {
+                "id": 2,
+                "text": "2"
+            },
+            {
+                "id": 3,
+                "text": "3公尺。"
+            }
+        ]
+    }
+]

@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 const $ = id => document.getElementById(id);
 let banks = [], session = [], index = 0, correct = 0, mistakes = [], answered = false;
 const typeName = t => t === "multiple_choice" ? "選擇題" : "是非題";
@@ -15,31 +15,7 @@ function normalize(raw, filename) {
     return {question:q.question, type:q.type, level, options, answer:String(q.answer)};
   });
 }
-$("files").addEventListener("change", async e => {
-  const messages = [];
-  for (const file of e.target.files) {
-    try {
-      const questions = normalize(JSON.parse((await file.text()).replace(/^\uFEFF/,"")), file.name);
-      banks = banks.filter(b => b.name !== file.name);
-      banks.push({name:file.name,questions});
-    } catch (err) { messages.push(file.name + "：" + err.message); }
-  }
-  $("notice").textContent = messages.join("；");
-  e.target.value = "";
-  renderBanks();
-});
-function renderBanks() {
-  $("filesList").replaceChildren();
-  banks.forEach(b => {
-    const el = document.createElement("button");
-    el.className = "chip ghost";
-    el.textContent = b.name + " · " + b.questions.length + " 題 ×";
-    el.title = "移除此題庫";
-    el.onclick = () => { banks = banks.filter(x => x !== b); renderBanks(); };
-    $("filesList").append(el);
-  });
-  updateCount();
-}
+function renderBanks() { updateCount(); }
 function filtered() {
   return banks.flatMap(b => b.questions).filter(q => ($("type").value === "all" || q.type === $("type").value) && ($("level").value === "all" || q.level === Number($("level").value)));
 }
@@ -50,7 +26,7 @@ function updateCount() {
 }
 ["type","level","count"].forEach(id => $(id).onchange = updateCount);
 function screen(id) {
-  ["setup","quiz","result"].forEach(s => $(s).hidden = s !== id);
+  ["setup","quiz","result","learn"].forEach(s => $(s).hidden = s !== id);
   window.scrollTo(0,0);
 }
 function shuffle(a) {
@@ -147,3 +123,51 @@ async function loadSiteBanks() {
   }
 }
 loadSiteBanks();
+
+const categories = [
+  ["MCQ0.json", "選擇題（易）"],
+  ["MCQ1.json", "選擇題（中）"],
+  ["TF0.json", "是非題（易）"],
+  ["TF1.json", "是非題（中）"]
+];
+$("openLearn").onclick = () => {
+  screen("learn");
+  $("learnQuestions").replaceChildren();
+  $("learnStatus").textContent = "請選擇分類。";
+};
+$("learnHome").onclick = () => screen("setup");
+categories.forEach(([name, label]) => {
+  const button = document.createElement("button");
+  button.className = "ghost";
+  button.textContent = label;
+  button.onclick = () => {
+    const bank = banks.find(b => b.name === name);
+    const list = $("learnQuestions");
+    list.replaceChildren();
+    [...$("learnCategories").children].forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    if (!bank) { $("learnStatus").textContent = "題庫尚未載入。"; return; }
+    $("learnStatus").textContent = label + " · " + bank.questions.length + " 題";
+    bank.questions.forEach((q, i) => {
+      const item = document.createElement("article");
+      item.className = "reviewitem";
+      const title = document.createElement("h3");
+      title.textContent = (i + 1) + ". " + q.question;
+      item.append(title);
+      q.options.forEach(o => {
+        const line = document.createElement("div");
+        line.textContent = o.text;
+        item.append(line);
+      });
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "查看答案";
+      details.append(summary);
+      const answer = document.createElement("p");
+      answer.textContent = q.options.find(o => String(o.id) === q.answer).text;
+      details.append(answer);
+      item.append(details);
+      list.append(item);
+    });
+  };
+  $("learnCategories").append(button);
+});
