@@ -29,7 +29,8 @@ function updateCount() {
 }
 ["type","level","count"].forEach(id => $(id).onchange = updateCount);
 function screen(id) {
-  ["setup","quiz","result","learn"].forEach(s => $(s).hidden = s !== id);
+  ["setup","quiz","result"].forEach(s => $(s).hidden = s !== id);
+  $("learn").hidden = id !== "setup";
   window.scrollTo(0,0);
 }
 function shuffle(a) {
@@ -133,12 +134,6 @@ const categories = [
   ["TF0.json", "是非題（易）"],
   ["TF1.json", "是非題（中）"]
 ];
-$("openLearn").onclick = () => {
-  screen("learn");
-  $("learnQuestions").replaceChildren();
-  $("learnStatus").textContent = "請選擇分類。";
-};
-$("learnHome").onclick = () => screen("setup");
 categories.forEach(([name, label]) => {
   const button = document.createElement("button");
   button.className = "ghost";
