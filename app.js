@@ -15,6 +15,9 @@ function normalize(raw, filename) {
     return {question:q.question, type:q.type, level, options, answer:String(q.answer)};
   });
 }
+function optionLabel(q, option) {
+  return q.type === "true_false" ? String(option.id) : String(option.id) + ". " + option.text;
+}
 function renderBanks() { updateCount(); }
 function filtered() {
   return banks.flatMap(b => b.questions).filter(q => ($("type").value === "all" || q.type === $("type").value) && ($("level").value === "all" || q.level === Number($("level").value)));
@@ -57,7 +60,7 @@ function showQuestion() {
   $("next").textContent=index===session.length-1 ? "查看結果 →" : "下一題 →";
   q.options.forEach((o,i) => {
     const b=document.createElement("button"); b.className="answer";
-    b.textContent=(q.type==="multiple_choice" ? String.fromCharCode(65+i) + ". " : "") + o.text;
+    b.textContent=optionLabel(q,o);
     b.onclick=()=>answer(q,o,b);
     $("answers").append(b);
   });
@@ -72,7 +75,7 @@ function answer(q,o,button) {
     if (String(q.options[i].id)===q.answer) b.classList.add("correct");
   });
   if (!good) button.classList.add("wrong");
-  $("feedback").textContent=good ? "答對了！" : "答錯了。正確答案是 " + q.options.find(x=>String(x.id)===q.answer).text;
+  $("feedback").textContent=good ? "答對了！" : "答錯了。正確答案是 " + optionLabel(q,q.options.find(x=>String(x.id)===q.answer));
   $("score").textContent="答對 " + correct + " 題";
   $("next").disabled=false;
   $("bar").style.width=((index+1)/session.length*100)+"%";
@@ -90,7 +93,7 @@ function finish() {
   if (!mistakes.length) $("review").textContent="沒有錯題。";
   mistakes.forEach((q,i)=>{
     const el=document.createElement("div");el.className="reviewitem";
-    el.textContent=(i+1)+". "+q.question+"\n正確答案："+q.options.find(o=>String(o.id)===q.answer).text;
+    el.textContent=(i+1)+". "+q.question+"\n正確答案："+optionLabel(q,q.options.find(o=>String(o.id)===q.answer));
     $("review").append(el);
   });
 }
@@ -155,7 +158,7 @@ categories.forEach(([name, label]) => {
       item.append(title);
       q.options.forEach(o => {
         const line = document.createElement("div");
-        line.textContent = o.text;
+        line.textContent = optionLabel(q,o);
         item.append(line);
       });
       const details = document.createElement("details");
@@ -163,7 +166,7 @@ categories.forEach(([name, label]) => {
       summary.textContent = "查看答案";
       details.append(summary);
       const answer = document.createElement("p");
-      answer.textContent = q.options.find(o => String(o.id) === q.answer).text;
+      answer.textContent = optionLabel(q,q.options.find(o => String(o.id) === q.answer));
       details.append(answer);
       item.append(details);
       list.append(item);
