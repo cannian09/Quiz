@@ -171,3 +171,4 @@ categories.forEach(([name, label]) => {
   };
   $("learnCategories").append(button);
 });
+window.quizAppReady = true; clearTimeout(window.quizBootTimer);
