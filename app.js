@@ -5,6 +5,14 @@ const typeName = t => t === "multiple_choice" ? "選擇題" : "是非題";
 const levelName = n => n === 0 ? "簡單" : "中度";
 function normalize(raw, filename) {
   if (!Array.isArray(raw)) throw Error("JSON 根節點必須是陣列");
+  if (filename.toLowerCase() === "sq.json") {
+    return raw.map((q, i) => {
+      if (!q || typeof q.question !== "string" || typeof q.answer !== "string") {
+        throw Error("第 " + (i+1) + " 題簡答題格式錯誤");
+      }
+      return {question:q.question, type:"short_answer", level:null, answer:q.answer};
+    });
+  }
   const match = filename.match(/(?:MCQ|TF)([01])\.json$/i);
   return raw.map((q, i) => {
     if (!q || typeof q.question !== "string" || !["multiple_choice","true_false"].includes(q.type)) throw Error("第 " + (i+1) + " 題格式錯誤");
@@ -20,7 +28,7 @@ function optionLabel(q, option) {
 }
 function renderBanks() { updateCount(); }
 function filtered() {
-  return banks.flatMap(b => b.questions).filter(q => ($("type").value === "all" || q.type === $("type").value) && ($("level").value === "all" || q.level === Number($("level").value)));
+  return banks.flatMap(b => b.questions).filter(q => q.type !== "short_answer" && ($("type").value === "all" || q.type === $("type").value) && ($("level").value === "all" || q.level === Number($("level").value)));
 }
 function updateCount() {
   const n = filtered().length;
@@ -132,7 +140,8 @@ const categories = [
   ["MCQ0.json", "選擇題（易）"],
   ["MCQ1.json", "選擇題（中）"],
   ["TF0.json", "是非題（易）"],
-  ["TF1.json", "是非題（中）"]
+  ["TF1.json", "是非題（中）"],
+  ["sq.json", "簡答題"]
 ];
 categories.forEach(([name, label]) => {
   const button = document.createElement("button");
@@ -151,7 +160,7 @@ categories.forEach(([name, label]) => {
       const title = document.createElement("h3");
       title.textContent = (i + 1) + ". " + q.question;
       item.append(title);
-      q.options.forEach(o => {
+      (q.options || []).forEach(o => {
         const line = document.createElement("div");
         line.textContent = optionLabel(q,o);
         item.append(line);
@@ -161,7 +170,7 @@ categories.forEach(([name, label]) => {
       summary.textContent = "查看答案";
       details.append(summary);
       const answer = document.createElement("p");
-      answer.textContent = optionLabel(q,q.options.find(o => String(o.id) === q.answer));
+      answer.textContent = q.type === "short_answer" ? q.answer : optionLabel(q,q.options.find(o => String(o.id) === q.answer));
       details.append(answer);
       item.append(details);
       list.append(item);
