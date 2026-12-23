@@ -85,6 +85,12 @@ function showExamQuestion() {
   });
   renderExamNumbers();
 }
+function formatQuestionSource(q) {
+  if (!q.source || !Number.isInteger(q.source.position)) return "來源位置不明";
+  const type = q.type === "multiple_choice" ? "選擇題" : "是非題";
+  const level = q.level === 0 ? "易" : q.level === 1 ? "中" : "未分類";
+  return type + "（" + level + "）－第 " + q.source.position + " 題";
+}
 function finishExam() {
   if (!examState) return;
   const unanswered = examState.responses.filter(r=>r===null).length;
@@ -107,7 +113,7 @@ function finishExam() {
     const selected = q.options.find(o=>String(o.id)===response);
     const right = q.options.find(o=>String(o.id)===q.answer);
     const source = q.source;
-    const location = source ? source.file + " 第 " + source.position + " 筆" + (source.number !== null ? "（原題號 " + source.number + "）" : "") : "來源位置不明";
+    const location = formatQuestionSource(q);
     row.textContent = "考卷第 " + (i+1) + " 題 · " + location + "\n" + q.question + "\n你的答案：" +
       (selected ? optionLabel(q,selected) : "未作答") + "\n正確答案：" + optionLabel(q,right);
     $("review").append(row);
