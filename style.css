@@ -9,3 +9,17 @@ details{margin-top:12px;color:#b8c9d8}summary{cursor:pointer;margin-bottom:12px}
 .examNumber{padding:9px 4px}.examNumber[aria-current=step],.answer[aria-pressed=true]{border-color:#a8e4c1;background:#17392a;color:#e8edf4}
 #examNav{border-top:1px solid #405367;margin-top:20px;padding-top:14px}
 @media(max-width:560px){.examModes{grid-template-columns:1fr}}
+#review{display:grid;gap:14px}
+.reviewCard{padding:18px;border:1px solid #405367;border-radius:14px;background:#14202d;overflow-wrap:anywhere}
+.reviewCardHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.reviewCardHeader h3{margin:0;font-size:18px;color:#edf4fc}
+.reviewSource{font-size:13px;color:#b8d4ed;background:#263b50;border:1px solid #46617a;border-radius:20px;padding:4px 10px}
+.reviewQuestion{font-size:clamp(17px,2.5vw,21px);font-weight:650;line-height:1.6;color:#f1f5fa;white-space:pre-wrap;margin:14px 0}
+.reviewAnswer{display:grid;gap:4px;padding:10px 13px;margin-top:8px;border-left:4px solid;border-radius:8px;line-height:1.55;white-space:pre-wrap}
+.reviewAnswer strong{font-size:13px;letter-spacing:.03em}
+.reviewAnswer span{font-size:16px;color:#edf3f8}
+.reviewAnswer.incorrect{background:#39252c;border-color:#f18b8b;color:#ffb5b5}
+.reviewAnswer.correctAnswer{background:#18372c;border-color:#7cdb9e;color:#a8e4c1}
+.reviewAnswer.pending{background:#372f20;border-color:#e6ba72;color:#f5cf90}
+button:focus-visible,summary:focus-visible{outline:3px solid #a8e4c1;outline-offset:3px}
+@media(max-width:560px){.reviewCard{padding:14px}.reviewCardHeader{align-items:flex-start;flex-direction:column}}

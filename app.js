@@ -95,6 +95,41 @@ $("next").onclick=()=>{
   if (!answered) return;
   if (++index < session.length) showQuestion(); else finish();
 };
+function createReviewCard({heading, source, question, selected, correctAnswer, unanswered=false}) {
+  const card = document.createElement("article");
+  card.className = "reviewCard";
+  const header = document.createElement("div");
+  header.className = "reviewCardHeader";
+  const title = document.createElement("h3");
+  title.textContent = heading;
+  header.append(title);
+  if (source) {
+    const badge = document.createElement("span");
+    badge.className = "reviewSource";
+    badge.textContent = source;
+    header.append(badge);
+  }
+  card.append(header);
+  const prompt = document.createElement("p");
+  prompt.className = "reviewQuestion";
+  prompt.textContent = question;
+  card.append(prompt);
+  const addAnswer = (label, value, kind) => {
+    const block = document.createElement("div");
+    block.className = "reviewAnswer " + kind;
+    const caption = document.createElement("strong");
+    caption.textContent = label;
+    const text = document.createElement("span");
+    text.textContent = value;
+    block.append(caption, text);
+    card.append(block);
+  };
+  if (selected !== undefined) {
+    addAnswer(unanswered ? "未作答" : "你的答案 · 錯誤", selected, unanswered ? "pending" : "incorrect");
+  }
+  addAnswer("正確答案", correctAnswer, "correctAnswer");
+  return card;
+}
 function finish() {
   screen("result");
   $("resultScore").textContent=Math.round(correct/session.length*100)+"%";
@@ -103,9 +138,12 @@ function finish() {
   $("review").replaceChildren();
   if (!mistakes.length) $("review").textContent="沒有錯題。";
   mistakes.forEach((q,i)=>{
-    const el=document.createElement("div");el.className="reviewitem";
-    el.textContent=(i+1)+". "+q.question+"\n正確答案："+optionLabel(q,q.options.find(o=>String(o.id)===q.answer));
-    $("review").append(el);
+    const right = q.options.find(o=>String(o.id)===q.answer);
+    $("review").append(createReviewCard({
+      heading:"錯題 " + (i+1),
+      question:q.question,
+      correctAnswer:optionLabel(q,right)
+    }));
   });
 }
 $("retry").onclick=()=>{if(mistakes.length) begin(mistakes.slice());};

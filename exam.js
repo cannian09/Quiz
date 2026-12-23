@@ -108,15 +108,16 @@ function finishExam() {
   $("review").replaceChildren();
   if (!wrong.length) $("review").textContent = "沒有錯題。";
   wrong.forEach(({q,i,response}) => {
-    const row = document.createElement("div");
-    row.className = "reviewitem";
     const selected = q.options.find(o=>String(o.id)===response);
     const right = q.options.find(o=>String(o.id)===q.answer);
-    const source = q.source;
-    const location = formatQuestionSource(q);
-    row.textContent = "考卷第 " + (i+1) + " 題 · " + location + "\n" + q.question + "\n你的答案：" +
-      (selected ? optionLabel(q,selected) : "未作答") + "\n正確答案：" + optionLabel(q,right);
-    $("review").append(row);
+    $("review").append(createReviewCard({
+      heading:"考卷第 " + (i+1) + " 題",
+      source:formatQuestionSource(q),
+      question:q.question,
+      selected:selected ? optionLabel(q,selected) : "尚未選擇答案",
+      unanswered:response === null,
+      correctAnswer:optionLabel(q,right)
+    }));
   });
   screen("result");
 }
