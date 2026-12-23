@@ -3,14 +3,16 @@
 const examModes = {
   easy: ["MCQ0.json", "TF0.json"],
   medium: ["MCQ1.json", "TF1.json"],
-  full: null
+  full: null,
+  high: null
 };
 const examSize = 25;
 function examPool(mode) {
   const files = examModes[mode];
   return banks.filter(b => files ? files.includes(b.name) : b.name.toLowerCase() !== "sq.json")
     .flatMap(b => b.questions)
-    .filter(q => q.type === "multiple_choice" || q.type === "true_false");
+    .filter(q => (q.type === "multiple_choice" || q.type === "true_false") &&
+      (mode !== "high" || canGenerateHigh(q)));
 }
 function updateExamButtons() {
   let insufficient = [];
@@ -34,6 +36,13 @@ function startExam(mode) {
   if (pool.length < examSize) return;
   examState = {mode, responses:Array(examSize).fill(null)};
   session = sampleExam(pool);
+  if (mode === "high") {
+    session = session.map(generateHighQuestion);
+    if (session.some(q => !q)) {
+      examState = null;
+      return;
+    }
+  }
   index = 0;
   correct = 0;
   mistakes = [];
@@ -110,14 +119,16 @@ function finishExam() {
   wrong.forEach(({q,i,response}) => {
     const selected = q.options.find(o=>String(o.id)===response);
     const right = q.options.find(o=>String(o.id)===q.answer);
-    $("review").append(createReviewCard({
+    const card = createReviewCard({
       heading:"考卷第 " + (i+1) + " 題",
       source:formatQuestionSource(q),
       question:q.question,
       selected:selected ? optionLabel(q,selected) : "尚未選擇答案",
       unanswered:response === null,
       correctAnswer:optionLabel(q,right)
-    }));
+    });
+    if (q.original) appendOriginalReview(card, q);
+    $("review").append(card);
   });
   screen("result");
 }
