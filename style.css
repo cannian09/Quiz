@@ -26,3 +26,6 @@ button:focus-visible,summary:focus-visible{outline:3px solid #a8e4c1;outline-off
 .originalReview{margin-top:12px;padding:10px 13px;border:1px solid #405367;border-radius:8px}
 .originalReview summary{color:#b8d4ed;font-weight:700}
 .originalReview p{margin:6px 0;white-space:pre-wrap}
+#unsure{margin-top:14px}
+#unsure[aria-pressed=true]{background:#372f20;border-color:#e6ba72;color:#f5cf90}
+#flagList{padding-left:22px;color:#f5cf90;line-height:1.8}

@@ -48,6 +48,7 @@
 <div class="panel"><div class="quiztop"><span id="progressText"></span><button class="ghost" id="quit">結束練習</button></div>
 <div class="track"><div id="bar"></div></div>
 <div id="tags" class="tags"></div><h2 id="question" class="question"></h2><div id="answers"></div>
+<button id="unsure" class="ghost" aria-pressed="false" hidden>標記為不確定</button>
 <div id="feedback" role="status"></div>
 <div id="examNav" hidden>
   <h3>題號導覽</h3>
@@ -57,7 +58,7 @@
 </div>
 <div class="bottom"><span id="score"></span><button id="next" disabled>下一題 →</button></div></div>
 </section>
-<section id="result" hidden><div class="panel"><span class="eyebrow">測驗結果</span><h1 id="resultTitle">練習完成</h1><div id="resultScore"></div><p id="summary"></p><div class="actions"><button id="retry">複習錯題</button><button class="ghost" id="home">返回設定</button></div></div><div class="panel"><h2>錯題紀錄</h2><div id="review"></div></div></section>
+<section id="result" hidden><div class="panel"><span class="eyebrow">測驗結果</span><h1 id="resultTitle">練習完成</h1><div id="resultScore"></div><p id="summary"></p><div class="actions"><button id="retry">複習錯題與標記題</button><button class="ghost" id="home">返回設定</button></div></div><div class="panel" id="flagSummary" hidden><h2>不確定標記</h2><ul id="flagList"></ul></div><div class="panel"><h2 id="reviewTitle">錯題紀錄</h2><div id="review"></div></div></section>
 </main>
 <script>
 (function () {
@@ -71,8 +72,8 @@
   };
 })();
 </script>
-<script src="app.js?v=20261221" onerror="quizScriptFailed()"></script>
+<script src="app.js?v=4" onerror="quizScriptFailed()"></script>
 <script src="high.js?v=1"></script>
-<script src="exam.js?v=3"></script>
+<script src="exam.js?v=4"></script>
 </body></html>
 

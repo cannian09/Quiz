@@ -42,6 +42,12 @@ function screen(id) {
 }
 function begin(items) {
   examState = null;
+  if (typeof resetExamReview === "function") resetExamReview();
+  $("unsure").hidden = true;
+  $("flagSummary").hidden = true;
+  $("resultScore").hidden = false;
+  $("reviewTitle").textContent = "錯題紀錄";
+  $("retry").textContent = "複習錯題";
   $("resultTitle").textContent = "練習完成";
   $("examNav").hidden = true;
   session = items.slice(); index=0; correct=0; mistakes=[]; screen("quiz"); showQuestion();
@@ -95,7 +101,7 @@ $("next").onclick=()=>{
   if (!answered) return;
   if (++index < session.length) showQuestion(); else finish();
 };
-function createReviewCard({heading, source, question, selected, correctAnswer, unanswered=false}) {
+function createReviewCard({heading, source, question, selected, correctAnswer, unanswered=false, selectedCorrect=false}) {
   const card = document.createElement("article");
   card.className = "reviewCard";
   const header = document.createElement("div");
@@ -125,7 +131,7 @@ function createReviewCard({heading, source, question, selected, correctAnswer, u
     card.append(block);
   };
   if (selected !== undefined) {
-    addAnswer(unanswered ? "未作答" : "你的答案 · 錯誤", selected, unanswered ? "pending" : "incorrect");
+    addAnswer(unanswered ? "未作答" : selectedCorrect ? "你的答案 · 正確" : "你的答案 · 錯誤", selected, unanswered ? "pending" : selectedCorrect ? "correctAnswer" : "incorrect");
   }
   addAnswer("正確答案", correctAnswer, "correctAnswer");
   return card;
@@ -146,7 +152,10 @@ function finish() {
     }));
   });
 }
-$("retry").onclick=()=>{if(mistakes.length) begin(mistakes.slice());};
+$("retry").onclick=()=>{
+  if (typeof startExamReview === "function" && startExamReview()) return;
+  if (mistakes.length) begin(mistakes.slice());
+};
 $("home").onclick=()=>screen("setup");
 $("quit").onclick=()=>{if(confirm("確定結束目前練習？")) screen("setup");};
 
