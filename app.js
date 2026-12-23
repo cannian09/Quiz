@@ -1,6 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 let banks = [], session = [], index = 0, correct = 0, mistakes = [], answered = false;
+let examState = null;
 const typeName = t => t === "multiple_choice" ? "選擇題" : "是非題";
 const levelName = n => n === 0 ? "簡單" : "中度";
 function normalize(raw, filename) {
@@ -26,7 +27,7 @@ function normalize(raw, filename) {
 function optionLabel(q, option) {
   return q.type === "true_false" ? String(option.id) : String(option.id) + ". " + option.text;
 }
-function renderBanks() { updateCount(); }
+function renderBanks() { updateCount(); if (typeof updateExamButtons === "function") updateExamButtons(); }
 function updateCount() {
   document.querySelectorAll("[data-bank]").forEach(button => {
     const bank = banks.find(b => b.name === button.dataset.bank);
@@ -40,6 +41,9 @@ function screen(id) {
   window.scrollTo(0,0);
 }
 function begin(items) {
+  examState = null;
+  $("resultTitle").textContent = "練習完成";
+  $("examNav").hidden = true;
   session = items.slice(); index=0; correct=0; mistakes=[]; screen("quiz"); showQuestion();
 }
 document.querySelectorAll("[data-bank]").forEach(button => {
@@ -51,6 +55,7 @@ document.querySelectorAll("[data-bank]").forEach(button => {
   };
 });
 function showQuestion() {
+  if (examState) { showExamQuestion(); return; }
   answered=false;
   const q=session[index];
   $("progressText").textContent = "第 " + (index+1) + " / " + session.length + " 題";
@@ -86,6 +91,7 @@ function answer(q,o,button) {
   $("bar").style.width=((index+1)/session.length*100)+"%";
 }
 $("next").onclick=()=>{
+  if (examState) { if (index < session.length - 1) { index++; showQuestion(); } return; }
   if (!answered) return;
   if (++index < session.length) showQuestion(); else finish();
 };
@@ -119,7 +125,10 @@ async function loadSiteBanks() {
         const response = await fetch("./"+path);
         if (!response.ok) throw Error("HTTP "+response.status);
         const name = path.split("/").pop();
-        const questions = normalize(JSON.parse((await response.text()).replace(/^\uFEFF/,"")),name);
+        const raw = JSON.parse((await response.text()).replace(/^\uFEFF/,""));
+        const questions = normalize(raw,name).map((q,i) => ({
+          ...q, source:{file:name, position:i+1, number:raw[i].number ?? raw[i].id ?? null}
+        }));
         banks = banks.filter(b=>b.name!==name);
         banks.push({name,questions});
       } catch (err) { errors.push(path+"："+err.message); }
