@@ -16,11 +16,15 @@
 </div>
 <div class="panel">
 <h2>02　設定測驗</h2>
-<div class="grid"><label>題型<select id="type"><option value="all">全部題型</option><option value="multiple_choice">選擇題</option><option value="true_false">是非題</option></select></label>
-<label>難度<select id="level"><option value="all">全部難度</option><option value="0">簡單</option><option value="1">中度</option></select></label>
-<label>題數<select id="count"><option value="all">全部題目</option><option>10</option><option>20</option><option>30</option><option>50</option></select></label></div>
+<p>選擇練習模式即可開始。</p>
+<div class="practiceModes">
+  <button class="ghost" data-bank="TF0.json" disabled>是非題（1~50題）</button>
+  <button class="ghost" data-bank="TF1.json" disabled>是非題（50~100題）</button>
+  <button class="ghost" data-bank="MCQ0.json" disabled>選擇題（1~50題）</button>
+  <button class="ghost" data-bank="MCQ1.json" disabled>選擇題（50~100題）</button>
+</div>
 <label class="check"><input type="checkbox" id="shuffle" checked> 隨機出題</label>
-<div class="bottom"><span id="available">尚未匯入題目</span><button id="start" disabled>開始測驗 →</button></div>
+<p id="available" role="status">正在載入練習題庫…</p>
 </div>
 </section>
 <section id="learn">

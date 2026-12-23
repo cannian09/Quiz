@@ -27,15 +27,13 @@ function optionLabel(q, option) {
   return q.type === "true_false" ? String(option.id) : String(option.id) + ". " + option.text;
 }
 function renderBanks() { updateCount(); }
-function filtered() {
-  return banks.flatMap(b => b.questions).filter(q => q.type !== "short_answer" && ($("type").value === "all" || q.type === $("type").value) && ($("level").value === "all" || q.level === Number($("level").value)));
-}
 function updateCount() {
-  const n = filtered().length;
-  $("available").textContent = banks.length ? "符合條件 " + n + " 題" : "尚未匯入題目";
-  $("start").disabled = !n;
+  document.querySelectorAll("[data-bank]").forEach(button => {
+    const bank = banks.find(b => b.name === button.dataset.bank);
+    button.disabled = !bank || !bank.questions.length;
+  });
+  $("available").textContent = banks.length ? "選擇一個已載入的題庫開始練習。" : "練習題庫尚未載入。";
 }
-["type","level","count"].forEach(id => $(id).onchange = updateCount);
 function screen(id) {
   ["setup","quiz","result"].forEach(s => $(s).hidden = s !== id);
   $("learn").hidden = id !== "setup";
@@ -48,12 +46,15 @@ function shuffle(a) {
 function begin(items) {
   session = items.slice(); index=0; correct=0; mistakes=[]; screen("quiz"); showQuestion();
 }
-$("start").onclick = () => {
-  let items = filtered();
-  if ($("shuffle").checked) shuffle(items);
-  if ($("count").value !== "all") items=items.slice(0,Number($("count").value));
-  if (items.length) begin(items);
-};
+document.querySelectorAll("[data-bank]").forEach(button => {
+  button.onclick = () => {
+    const bank = banks.find(b => b.name === button.dataset.bank);
+    if (!bank || !bank.questions.length) return;
+    const items = bank.questions.slice();
+    if ($("shuffle").checked) shuffle(items);
+    begin(items);
+  };
+});
 function showQuestion() {
   answered=false;
   const q=session[index];
